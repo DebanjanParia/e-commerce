@@ -1,0 +1,41 @@
+services:
+  postgres:
+    container_name: postgres-container
+    image: postgres:14
+    environment:
+      POSTGRES_USER: paria
+      POSTGRES_PASSWORD: paria
+      PGDATA: /data/postgres
+    volumes:
+      - postgres-data:/data/postgres
+    networks:
+      - postgres
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+
+  pgadmin:
+    container_name: pgadmin-container
+    image: dpage/pgadmin4
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:-pgadmin4@pgadmin.org}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:-admin}
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    volumes:
+      - pgadmin-data:/var/lib/pgadmin
+    networks:
+      - postgres
+    ports:
+      - "5050:80"
+    restart: unless-stopped
+
+
+networks:
+  postgres:
+   driver: bridge
+
+
+volumes:
+  postgres-data:
+  pgadmin-data:
